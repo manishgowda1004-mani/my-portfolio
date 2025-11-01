@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UI/UX Designer Portfolio</title>
+
+    <!-- Load Poppins font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --card-bg: #f3f3f3;
+            --accent: #ff7f50;
+
+            --container-width: min(1200px, 90vw);
+            --spacing-base: clamp(1rem, 2vw, 2rem);
+        }
+
+        body.dark {
+            --bg: #121212;
+            --text: #eaeaea;
+            --card-bg: #1e1e1e;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: 0.3s ease-in-out;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Hero */
+        .hero-section {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto 40px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 1100px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Layout */
+        .grid-container {
+            width: var(--container-width);
+            margin: 0 auto;
+            padding: var(--spacing-base);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1rem, 3vw, 2rem);
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: clamp(1.25rem, 2.5vw, 2rem);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        section h2 {
+            font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+            margin-bottom: .75rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        section h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a.button {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* YouTube/Channel */
+        .channel-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        @media(min-width:700px) {
+            .channel-info {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        .channel-header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .channel-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex: 0 0 80px;
+        }
+
+        .channel-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .channel-meta h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+        }
+
+        .channel-stats {
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .channel-desc {
+            color: var(--text);
+            opacity: 0.9;
+        }
+
+        .video-grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            margin-top: 12px;
+        }
+
+        .video-card {
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--bg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .video-thumb {
+            position: relative;
+            padding-top: 56.25%;
+            background: #ddd;
+        }
+
+        .video-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-info {
+            padding: 10px 12px;
+        }
+
+        .video-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.2;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Slider */
+        .image-slider {
+            margin-top: 12px;
+        }
+
+        .slider-container {
+            position: relative;
+            height: clamp(180px, 40vw, 500px);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .slider-container img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .5s ease;
+        }
+
+        .slider-container img.active {
+            opacity: 1;
+        }
+
+        .slider-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .slider-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* small tweaks */
+        .play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        /* dark pref */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b0b0b;
+                --text: #eee;
+                --card-bg: #111;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="toggle-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+    <header>
+        <div class="hero-section">
+            <!-- Place the file "Frame 2.png" into the same project folder as this HTML and use the relative path below -->
+            <img src="C:\Users\marut\Downloads\Telegram Desktop\Frame 2.png" alt="UI/UX Designer hero"
+                class="hero-image">
+            <h1>I'M A UI/UX DESIGNER</h1>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <section id="youtube-section">
+            <h2>What I've been up to recently...?</h2>
+            <div class="channel-info" id="channel-block">
+                <div>
+                    <div class="channel-header">
+                        <div class="channel-avatar"><img id="channel-avatar" src="" alt="Channel avatar"></div>
+                        <div class="channel-meta">
+                            <h3 id="channel-title">Play one of the best games on Mobile</h3>
+                            <div id="channel-stats" class="channel-stats">70 Followers • 4 Months • 69 videos</div>
+                            <div id="channel-desc" class="channel-desc">With an Indian flavor and global gamer vibe,
+                                ZoobaPia is not just a gaming channel, it's a jungle circus where every fight counts and
+                                every fail is funnier than the last.</div>
+                        </div>
+                    </div>
+
+                    <a id="channel-link" class="button" href="https://youtube.com/@manishgowda0890" target="_blank"
+                        rel="noopener">Visit Channel</a>
+                </div>
+
+                <div>
+                    <!-- Latest video thumbnail -->
+                    <a id="featured-video" class="video-card youtube-thumb" href="https://youtu.be/YXOWG6LyxLw"
+                        target="_blank" rel="noopener">
+                        <div class="video-thumb">
+                            <img id="featured-thumb" src="https://img.youtube
+                                alt=" Latest video"
+                                onerror="this.src='https://img.youtube.com/vi/YXOWG6LyxLw/hqdefault.jpg'">
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Latest video</div>
+                        </div>
+                        <div class="play" aria-hidden="true">▶</div>
+                    </a>
+
+                    <!-- Grid of latest videos (populated by JS) -->
+                    <div id="latest-videos" class="video-grid" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Podcast Channel -->
+        <section>
+            <h2>Podcast Channel on Social Media</h2>
+
+            <div class="channel-info">
+                <div>
+                    <div class="channel-header">
+                        <div class="channel-avatar">
+                            <img src="https://picsum.photos/seed/podcast/200/200" alt="Podcast avatar">
+                        </div>
+                        <div class="channel-meta">
+                            <h3>Our Podcast Channel</h3>
+                            <div class="channel-stats">81 Followers • 4 Months • 10 videos</div>
+                            <div class="channel-desc">
+                                Our channel is a space where the world meets stories, poetry, and laughter. We bring you
+                                updates on what’s happening around the globe, share timeless verses from poets, and dive
+                                into fun, quirky conversations that make you smile. From trending topics to inspiring
+                                stories, our goal is to keep you informed, entertained, and connected all in one place.
+                                Whether you’re here for a thoughtful poem, a funny tale, or the latest buzz, you’ll
+                                always find something that sparks your curiosity.
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.instagram.com/manric_studio" class="button" target="_blank"
+                        rel="noopener noreferrer">Visit Channel</a>
+                </div>
+
+                <div>
+                    <a class="social-thumb" href="https://www.instagram.com/manric_studio" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="https://picsum.photos/seed/instagram/800/450" alt="Podcast preview">
+                        <div class="meta">@manric_studio — View on Instagram</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Upcoming Projects -->
+        <section>
+            <h2>What's coming this Year...?</h2>
+            <p><strong>Story based game made by One Touch Entertainment</strong></p>
+
+            <div class="project-desc" style="margin-top:12px;">
+                <h3>THE LAST DOOR</h3>
+                <p>
+                    THE LAST DOOR is an interactive story-based mobile game where every choice shapes the fate of four
+                    friends on their way to a farmhouse vacation. What begins as a simple trip soon unravels into a
+                    thrilling journey filled with secrets, suspense, and unexpected twists. Each decision you make can
+                    lead to safety… or doom. Your choices open doors — will you survive what lies beyond? Players are
+                    already waiting eagerly, counting the days until they can step into the story.
+                </p>
+            </div>
+
+            <div class="image-slider" aria-hidden="false" style="margin-top:16px;">
+                <div class="slider-container" role="region" aria-label="Project screenshots">
+                    <img src="https://picsum.photos/seed/lastdoor1/1200/700" alt="THE LAST DOOR screenshot 1"
+                        class="active">
+                    <img src="https://picsum.photos/seed/lastdoor2/1200/700" alt="THE LAST DOOR screenshot 2">
+                </div>
+
+                <div class="slider-buttons">
+                    <button class="slider-btn" onclick="prevImage()" aria-label="Previous screenshot">Previous</button>
+                    <button class="slider-btn" onclick="nextImage()" aria-label="Next screenshot">Next</button>
+                </div>
+
+                <div class="slider-dots" role="tablist" aria-label="Screenshot navigation">
+                    <span class="dot active" onclick="showImage(0)" role="tab" aria-selected="true"></span>
+                    <span class="dot" onclick="showImage(1)" role="tab" aria-selected="false"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Nutri V Dawat -->
+        <section>
+            <h2>Nutri V Dawat</h2>
+
+            <div class="project-desc" style="margin-top:12px;">
+                <p>
+                    Our website is dedicated to helping individuals aged 23 to 40 and beyond achieve their fitness and
+                    health goals with ease. We deliver professionally designed diet e-books created by certified health
+                    experts, offering practical nutrition and lifestyle guidance.
+                </p>
+                <p>
+                    Each e-book is tailored to make healthy living simple, effective, and sustainable, ensuring that you
+                    can adopt changes that truly fit your lifestyle. With expert-backed plans and resources, we aim to
+                    empower you on your journey toward better health and long-term wellness. Start today and take the
+                    first step toward a stronger, healthier you.
+                </p>
+            </div>
+
+            <img src="https://picsum.photos/seed/nutri/1200/700" alt="Nutri V Dawat project image"
+                style="margin-top:12px;">
+        </section>
+
+        <section>
+            <h2>Live Streaming & Connect</h2>
+            <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="dark"
+                data-type="VERTICAL" data-vanity="manishn-ui-uxdesigner" data-version="v1">
+                <a class="badge-base__link LI-simple-link"
+                    href="https://in.linkedin.com/in/manishn-ui-uxdesigner?trk=profile-badge">Manish N</a>
+            </div>
+            <a href="https://www.linkedin.com/in/manishn-ui-uxdesigner" class="button" target="_blank"
+                rel="noopener noreferrer">LinkedIn Connect</a>
+        </section>
+    </main>
+
+    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer></script>
+
+    <script>
+        // Theme toggle
+        const toggleBtn = document.getElementById('themeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        });
+
+        // Simple section reveal
+        const sections = document.querySelectorAll('main section');
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'none';
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        sections.forEach(s => {
+            s.style.opacity = 0;
+            s.style.transform = 'translateY(20px)';
+            observer.observe(s);
+        });
+
+        // Image slider
+        let currentImage = 0;
+        const sliderImages = document.querySelectorAll('.slider-container img');
+        const dots = document.querySelectorAll('.dot');
+
+        // AUTOPLAY SETTINGS
+        const AUTOPLAY_DELAY = 4000; // milliseconds
+        let autoplayTimer = null;
+
+        function showImage(i) {
+            if (!sliderImages.length) return;
+            sliderImages.forEach(img => img.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            currentImage = (i + sliderImages.length) % sliderImages.length;
+            sliderImages[currentImage].classList.add('active');
+            if (dots[currentImage]) dots[currentImage].classList.add('active');
+        }
+
+        function nextImage() {
+            showImage(currentImage + 1);
+            restartAutoplay();
+        }
+
+        function prevImage() {
+            showImage(currentImage - 1);
+            restartAutoplay();
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            autoplayTimer = setInterval(() => {
+                showImage(currentImage + 1);
+            }, AUTOPLAY_DELAY);
+        }
+
+        function stopAutoplay() {
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        }
+
+        function restartAutoplay() {
+            stopAutoplay();
+            startAutoplay();
+        }
+
+        // Start autoplay when page loads
+        startAutoplay();
+
+        // Pause on hover / touch for better UX
+        const sliderContainerEl = document.querySelector('.slider-container');
+        if (sliderContainerEl) {
+            sliderContainerEl.addEventListener('mouseenter', stopAutoplay);
+            sliderContainerEl.addEventListener('mouseleave', startAutoplay);
+            sliderContainerEl.addEventListener('touchstart', stopAutoplay, { passive: true });
+            sliderContainerEl.addEventListener('touchend', () => setTimeout(startAutoplay, 800), { passive: true });
+        }
+
+        // Pause autoplay when tab is not visible
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAutoplay();
+            else startAutoplay();
+        });
+
+        // YouTube integration
+        const API_KEY = 'AIzaSyAPd0x2zcDcxxkCxO097f5xUEwKGhh8Dlg';
+        const CHANNEL_HANDLE = 'manishgowda0890'; // handle without @
+
+        async function getChannelByHandle(handle) {
+            // try channels?forUsername first (legacy), fallback to search by query
+            const byUsername = await fetch(`https://youtube.googleapis.com/youtube/v3/channels?part=snippet,statistics,brandingSettings&forUsername=${encodeURIComponent(handle)}&key=${API_KEY}`)
+                .then(r => r.json()).catch(() => ({}));
+            if (byUsername && byUsername.items && byUsername.items.length) return byUsername.items[0];
+
+            // fallback: search for channel by query
+            const search = await fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&type=channel&q=${encodeURIComponent(handle)}&maxResults=1&key=${API_KEY}`)
+                .then(r => r.json()).catch(() => ({}));
+            if (search && search.items && search.items.length) {
+                const id = search.items[0].snippet.channelId;
+                const channel = await fetch(`https://youtube.googleapis.com/youtube/v3/channels?part=snippet,statistics,brandingSettings&id=${id}&key=${API_KEY}`)
+                    .then(r => r.json()).catch(() => ({}));
+                if (channel && channel.items && channel.items.length) return channel.items[0];
+            }
+            return null;
+        }
+
+        async function loadLatestVideos(channelId) {
+            try {
+                const res = await fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&maxResults=8&order=date&type=video&key=${API_KEY}`);
+                const data = await res.json();
+                const grid = document.getElementById('latest-videos');
+                grid.innerHTML = '';
+                if (!data.items) return;
+                data.items.forEach(item => {
+                    const vidId = item.id.videoId;
+                    const thumb = item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.default?.url || '';
+                    const title = item.snippet.title;
+                    const published = new Date(item.snippet.publishedAt).toLocaleDateString();
+                    const card = document.createElement('a');
+                    card.className = 'video-card';
+                    card.href = `https://www.youtube.com/watch?v=${vidId}`;
+                    card.target = '_blank';
+                    card.rel = 'noopener';
+                    card.innerHTML = `
+                        <div class="video-thumb"><img src="${thumb}" alt="${title}"></div>
+                        <div class="video-info"><div class="video-title">${title}</div><div class="video-meta" style="font-size:.85rem; opacity:.8; margin-top:6px;">${published}</div></div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error('loadLatestVideos error', err);
+            }
+        }
+
+        async function loadYouTubeData() {
+            const channel = await getChannelByHandle(CHANNEL_HANDLE);
+            if (!channel) return console.warn('Channel not found');
+            // update UI
+            const avatar = channel.snippet.thumbnails?.medium?.url || channel.snippet.thumbnails?.default?.url || '';
+            document.getElementById('channel-avatar').src = avatar;
+            document.getElementById('channel-title').textContent = channel.snippet.title || 'Channel';
+            const subs = channel.statistics?.subscriberCount ? Number(channel.statistics.subscriberCount).toLocaleString() : '';
+            const vids = channel.statistics?.videoCount ? Number(channel.statistics.videoCount).toLocaleString() : '';
+            document.getElementById('channel-stats').textContent = `${subs} subscribers • ${vids} videos`;
+            document.getElementById('channel-desc').textContent = channel.snippet.description || document.getElementById('channel-desc').textContent;
+            document.getElementById('channel-link').href = `https://www.youtube.com/channel/${channel.id}`;
+
+            // featured video (if channel has uploads, get latest)
+            loadLatestVideos(channel.id);
+        }
+
+        window.addEventListener('load', () => {
+            loadYouTubeData();
+        });
+    </script>
+</body>
+
+</html>
